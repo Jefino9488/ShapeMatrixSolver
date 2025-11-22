@@ -30,7 +30,7 @@ export function ShapeCell({ value, onClick, onRightClick, gridSize }: ShapeCellP
           e.preventDefault()
           onRightClick()
         }}
-        className="flex h-16 w-16 items-center justify-center rounded-lg bg-white shadow-sm transition-all hover:scale-105 hover:shadow-md active:scale-95"
+        className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-lg bg-white shadow-sm transition-all hover:scale-105 hover:shadow-md active:scale-95"
         aria-label={value === -1 ? "Empty cell" : `Cell with symbol ${value}`}
       >
         {value !== -1 && <ShapeSymbol symbolIndex={value} />}
