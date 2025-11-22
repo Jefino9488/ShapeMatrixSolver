@@ -5,7 +5,7 @@ import { ShapeCell } from "@/components/shape-cell"
 interface ShapeGridProps {
   grid: number[][]
   size: number
-  onCellClick: (row: number, col: number) => void
+  onCellClick: (row: number, col: number, shapeIndex: number) => void
   onCellRightClick: (row: number, col: number) => void
 }
 
@@ -18,8 +18,9 @@ export function ShapeGrid({ grid, size, onCellClick, onCellRightClick }: ShapeGr
             <ShapeCell
               key={`${rowIndex}-${colIndex}`}
               value={value}
-              onClick={() => onCellClick(rowIndex, colIndex)}
+              onClick={(shapeIndex) => onCellClick(rowIndex, colIndex, shapeIndex)}
               onRightClick={() => onCellRightClick(rowIndex, colIndex)}
+              gridSize={size}
             />
           )),
         )}

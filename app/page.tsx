@@ -47,13 +47,9 @@ export default function Home() {
     setGrid(solutions[0].map((r) => r.slice()))
   }
 
-  const handleCellClick = (row: number, col: number) => {
+  const handleCellClick = (row: number, col: number, shapeIndex: number) => {
     const newGrid = grid.map((r) => r.slice())
-    const maxSymbols = size
-    let value = newGrid[row][col]
-    value = (value + 1) % (maxSymbols + 1)
-    if (value === maxSymbols) value = -1
-    newGrid[row][col] = value
+    newGrid[row][col] = shapeIndex
     setGrid(newGrid)
   }
 
