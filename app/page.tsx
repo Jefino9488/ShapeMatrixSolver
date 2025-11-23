@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { GitBranch, Coffee } from "lucide-react"
 import { GridControls } from "@/components/grid-controls"
 import { ShapeGrid } from "@/components/shape-grid"
 import { Instructions } from "@/components/instructions"
@@ -60,24 +61,48 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6 md:p-12">
-      <div className="mx-auto max-w-4xl">
-        <h1 className="mb-8 text-3xl font-bold text-slate-900">Shape Matrix Solver</h1>
+    <>
+      <main className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6 md:p-12">
+        <div className="mx-auto max-w-4xl">
+          <h1 className="mb-8 text-3xl font-bold text-slate-900">Shape Matrix Solver</h1>
 
-        <GridControls
-          size={size}
-          onSizeChange={handleSizeChange}
-          onReset={handleReset}
-          onSolve={handleSolve}
-          onShowAll={handleShowAll}
-        />
+          <GridControls
+            size={size}
+            onSizeChange={handleSizeChange}
+            onReset={handleReset}
+            onSolve={handleSolve}
+            onShowAll={handleShowAll}
+          />
 
-        <ShapeGrid grid={grid} size={size} onCellClick={handleCellClick} onCellRightClick={handleCellRightClick} />
+          <ShapeGrid grid={grid} size={size} onCellClick={handleCellClick} onCellRightClick={handleCellRightClick} />
 
-        <Instructions />
+          <Instructions />
 
-        <OutputDisplay output={output} />
-      </div>
-    </main>
+          <OutputDisplay output={output} />
+        </div>
+      </main>
+      <footer className="bg-slate-100 border-t mt-2">
+        <div className="max-w-5xl mx-auto px-3 py-2">
+          <div className="flex justify-between">
+            <a
+              href="https://github.com/Jefino9488"
+              target="_blank"
+              className="flex items-center gap-1 px-2 py-1.5 text-xs bg-slate-800 text-white rounded"
+              rel="noreferrer"
+            >
+              <GitBranch size={14} /> GitHub
+            </a>
+            <a
+              href="https://buymeacoffee.com/jefino"
+              target="_blank"
+              className="flex items-center gap-1 px-2 py-1.5 text-xs bg-orange-500 text-white rounded"
+              rel="noreferrer"
+            >
+              <Coffee size={14} /> Coffee
+            </a>
+          </div>
+        </div>
+      </footer>
+    </>
   )
 }
